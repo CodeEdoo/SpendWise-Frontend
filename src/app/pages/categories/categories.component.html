@@ -1,0 +1,179 @@
+<div class="categories-page">
+
+  <header class="page-header">
+    <div>
+      <h1>Categories</h1>
+      <p>Manage your income and expense categories</p>
+    </div>
+
+    <a routerLink="/dashboard" class="back-btn">
+      Back to Dashboard
+    </a>
+  </header>
+
+  <!-- Add / Edit Category -->
+  <section class="add-category-section">
+
+    <h2>
+      {{ editingCategoryId ? 'Edit Category' : 'Add New Category' }}
+    </h2>
+
+    <form (ngSubmit)="editingCategoryId ? updateCategory() : addCategory()">
+
+      <div class="form-group">
+        <label>Category Name</label>
+
+        <input
+          type="text"
+          name="categoryName"
+          [(ngModel)]="newCategory.name"
+          placeholder="Enter category name"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label>Category Type</label>
+
+        <select
+          name="categoryType"
+          [(ngModel)]="newCategory.type">
+
+          <option value="EXPENSE">Expense</option>
+          <option value="INCOME">Income</option>
+
+        </select>
+      </div>
+
+      <button type="submit" class="add-category-btn">
+        {{ editingCategoryId ? 'Save Changes' : 'Add Category' }}
+      </button>
+
+      <button
+        *ngIf="editingCategoryId"
+        type="button"
+        class="cancel-btn"
+        (click)="cancelEdit()">
+        Cancel
+      </button>
+
+    </form>
+
+    <p class="success-message" *ngIf="successMessage">
+      {{ successMessage }}
+    </p>
+
+    <p class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+  </section>
+
+  <!-- Income Categories -->
+  <section class="category-section">
+
+    <div class="section-header">
+      <h2>Income Categories</h2>
+
+      <span class="category-count">
+        {{ getCategoriesByType('INCOME').length }} Categories
+      </span>
+    </div>
+
+    <div class="category-grid">
+
+      <div
+        class="category-card income-card"
+        *ngFor="let category of getCategoriesByType('INCOME')">
+
+        <div class="category-icon">↗</div>
+
+        <div class="category-info">
+          <h3>{{ category.name }}</h3>
+          <span>Income</span>
+        </div>
+
+        <div class="category-actions">
+
+          <button
+            type="button"
+            class="edit-btn"
+            (click)="editCategory(category)">
+            Edit
+          </button>
+
+          <button
+            type="button"
+            class="delete-btn"
+            (click)="deleteCategory(category)">
+            Delete
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <p
+      class="empty-message"
+      *ngIf="getCategoriesByType('INCOME').length === 0">
+      No income categories found.
+    </p>
+
+  </section>
+
+  <!-- Expense Categories -->
+  <section class="category-section">
+
+    <div class="section-header">
+      <h2>Expense Categories</h2>
+
+      <span class="category-count">
+        {{ getCategoriesByType('EXPENSE').length }} Categories
+      </span>
+    </div>
+
+    <div class="category-grid">
+
+      <div
+        class="category-card expense-card"
+        *ngFor="let category of getCategoriesByType('EXPENSE')">
+
+        <div class="category-icon">↙</div>
+
+        <div class="category-info">
+          <h3>{{ category.name }}</h3>
+          <span>Expense</span>
+        </div>
+
+        <div class="category-actions">
+
+          <button
+            type="button"
+            class="edit-btn"
+            (click)="editCategory(category)">
+            Edit
+          </button>
+
+          <button
+            type="button"
+            class="delete-btn"
+            (click)="deleteCategory(category)">
+            Delete
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <p
+      class="empty-message"
+      *ngIf="getCategoriesByType('EXPENSE').length === 0">
+      No expense categories found.
+    </p>
+
+  </section>
+
+</div>

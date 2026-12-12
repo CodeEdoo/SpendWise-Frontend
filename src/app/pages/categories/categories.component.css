@@ -1,0 +1,266 @@
+.categories-page {
+  padding: 30px;
+  max-width: 1200px;
+  margin: auto;
+  font-family: Arial, sans-serif;
+}
+
+/* Page Header */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 30px;
+  color: #1e293b;
+}
+
+.page-header p {
+  color: #64748b;
+  margin-top: 8px;
+}
+
+.back-btn {
+  text-decoration: none;
+  background: #f1f5f9;
+  color: #334155;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* Add Category */
+.add-category-section {
+  background: white;
+  padding: 25px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  margin-bottom: 35px;
+}
+
+.add-category-section h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #1e293b;
+}
+
+.add-category-section form {
+  display: flex;
+  align-items: end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #475569;
+}
+
+.form-group input,
+.form-group select {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #6366f1;
+}
+
+.add-category-btn {
+  padding: 12px 22px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-category-btn:hover {
+  background: #4338ca;
+}
+
+.success-message {
+  color: #15803d;
+  margin-bottom: 0;
+  font-weight: 600;
+}
+
+.error-message {
+  color: #dc2626;
+  margin-bottom: 0;
+  font-weight: 600;
+}
+
+/* Category Sections */
+.category-section {
+  margin-bottom: 35px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  color: #1e293b;
+  margin: 0;
+}
+
+.category-count {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.category-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  transition: transform 0.2s;
+}
+
+.category-card:hover {
+  transform: translateY(-3px);
+}
+
+.category-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.income-card .category-icon {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.expense-card .category-icon {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.category-info h3 {
+  margin: 0 0 6px;
+  color: #1e293b;
+}
+
+.category-info span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.empty-message {
+  color: #94a3b8;
+  padding: 15px 0;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .categories-page {
+    padding: 15px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    gap: 15px;
+    flex-direction: column;
+  }
+
+  .add-category-section form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+/* Edit Button */
+.edit-btn {
+  margin-left: auto;
+  padding: 8px 14px;
+  background: #eef2ff;
+  color: #4f46e5;
+  border: none;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.edit-btn:hover {
+  background: #e0e7ff;
+}
+
+/* Cancel Button */
+.cancel-btn {
+  padding: 12px 22px;
+  background: #f1f5f9;
+  color: #475569;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel-btn:hover {
+  background: #e2e8f0;
+}
+/* Category Actions */
+.category-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* Delete Button */
+.delete-btn {
+  padding: 8px 14px;
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.delete-btn:hover {
+  background: #fecaca;
+}
+
+.category-actions .edit-btn {
+  margin-left: 0;
+}

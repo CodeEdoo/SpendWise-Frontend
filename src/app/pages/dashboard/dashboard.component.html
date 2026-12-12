@@ -1,0 +1,300 @@
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <div class="logo">
+      <h2>SpendWise</h2>
+    </div>
+
+    <nav>
+      <a
+        class="nav-item"
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">
+        Dashboard
+      </a>
+
+      <a
+        class="nav-item"
+        routerLink="/transactions"
+        routerLinkActive="active">
+        Transactions
+      </a>
+
+      <a
+        class="nav-item"
+        routerLink="/categories"
+        routerLinkActive="active">
+        Categories
+      </a>
+
+      <a
+        class="nav-item"
+        routerLink="/reports"
+        routerLinkActive="active">
+        Reports
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button (click)="logout()">Logout</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Welcome back, {{ user?.name }}!</p>
+      </div>
+
+      <div class="user-info">{{ user?.name }}</div>
+    </header>
+
+    <section class="overview">
+      <h2>Financial Overview</h2>
+
+      <div class="summary-cards">
+        <div class="summary-card balance">
+          <p>Total Balance</p>
+          <h2>EGP {{ totalBalance | number:'1.2-2' }}</h2>
+          <span>Available balance</span>
+        </div>
+
+        <div class="summary-card income">
+          <p>Total Income</p>
+          <h2>EGP {{ totalIncome | number:'1.2-2' }}</h2>
+          <span>Money received</span>
+        </div>
+
+        <div class="summary-card expenses">
+          <p>Total Expenses</p>
+          <h2>EGP {{ totalExpenses | number:'1.2-2' }}</h2>
+          <span>Money spent</span>
+        </div>
+
+        <div class="summary-card savings">
+          <p>Total Savings</p>
+          <h2>EGP {{ totalSavings | number:'1.2-2' }}</h2>
+          <span>Income minus expenses</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="transaction-form-section">
+      <h2>
+        {{ editingTransactionId !== null ? 'Edit Transaction' : 'Add New Transaction' }}
+      </h2>
+
+      <form (ngSubmit)="createTransaction()">
+
+        <div class="form-group">
+          <label>Title</label>
+          <input
+            type="text"
+            name="title"
+            [(ngModel)]="transactionTitle"
+            placeholder="Enter transaction title"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Amount (EGP)</label>
+          <input
+            type="number"
+            name="amount"
+            [(ngModel)]="transactionAmount"
+            placeholder="Enter amount"
+            min="0.01"
+            step="0.01"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Type</label>
+          <select name="type" [(ngModel)]="transactionType">
+            <option value="EXPENSE">Expense</option>
+            <option value="INCOME">Income</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <select
+            name="category"
+            [(ngModel)]="selectedCategoryId"
+            required>
+
+            <option [ngValue]="null" disabled>Select Category</option>
+
+            <option
+              *ngFor="let category of categories"
+              [ngValue]="category.id"
+              [hidden]="category.type !== transactionType">
+              {{ category.name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Date</label>
+          <input
+            type="date"
+            name="date"
+            [(ngModel)]="transactionDate"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea
+            name="description"
+            [(ngModel)]="transactionDescription"
+            placeholder="Optional description">
+          </textarea>
+        </div>
+
+        <p class="success-message" *ngIf="successMessage">
+          {{ successMessage }}
+        </p>
+
+        <p class="error-message" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </p>
+
+        <button type="submit" class="submit-btn">
+          {{ editingTransactionId !== null ? 'Update Transaction' : 'Add Transaction' }}
+        </button>
+
+        <button
+          *ngIf="editingTransactionId !== null"
+          type="button"
+          class="cancel-btn"
+          (click)="cancelEdit()">
+          Cancel Edit
+        </button>
+
+      </form>
+    </section>
+
+    <section class="transactions-section">
+      <h2>Recent Transactions</h2>
+
+      <!-- Search and Filters -->
+      <div class="filters-container">
+
+        <div class="filter-group search-group">
+          <label>Search</label>
+          <input
+            type="text"
+            name="search"
+            [(ngModel)]="searchTerm"
+            placeholder="Search by transaction title...">
+        </div>
+
+        <div class="filter-group">
+          <label>Transaction Type</label>
+          <select name="filterType" [(ngModel)]="filterType">
+            <option value="ALL">All Types</option>
+            <option value="INCOME">Income</option>
+            <option value="EXPENSE">Expense</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Category</label>
+          <select name="filterCategory" [(ngModel)]="filterCategoryId">
+            <option [ngValue]="null">All Categories</option>
+
+            <option
+              *ngFor="let category of categories"
+              [ngValue]="category.id">
+              {{ category.name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>From Date</label>
+          <input
+            type="date"
+            name="startDate"
+            [(ngModel)]="filterStartDate">
+        </div>
+
+        <div class="filter-group">
+          <label>To Date</label>
+          <input
+            type="date"
+            name="endDate"
+            [(ngModel)]="filterEndDate">
+        </div>
+
+        <button
+          type="button"
+          class="clear-filters-btn"
+          (click)="searchTerm = ''; filterType = 'ALL'; filterCategoryId = null; filterStartDate = ''; filterEndDate = ''">
+          Clear Filters
+        </button>
+
+      </div>
+
+      <p class="results-count">
+        Showing {{ filteredTransactions.length }} of {{ transactions.length }} transactions
+      </p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+          </thead>
+
+          <tbody>
+          <tr *ngFor="let transaction of filteredTransactions">
+            <td>{{ transaction.title }}</td>
+            <td>{{ transaction.category?.name }}</td>
+
+            <td>
+                <span
+                  [class.income-type]="transaction.type === 'INCOME'"
+                  [class.expense-type]="transaction.type === 'EXPENSE'">
+                  {{ transaction.type }}
+                </span>
+            </td>
+
+            <td>{{ transaction.amount | number:'1.2-2' }} EGP</td>
+            <td>{{ transaction.transactionDate }}</td>
+
+            <td>
+              <button
+                class="edit-btn"
+                (click)="editTransaction(transaction)">
+                Edit
+              </button>
+
+              <button
+                class="delete-btn"
+                (click)="deleteTransaction(transaction.id)">
+                Delete
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="filteredTransactions.length === 0">
+            <td colspan="6" class="empty-message">
+              No matching transactions found.
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>

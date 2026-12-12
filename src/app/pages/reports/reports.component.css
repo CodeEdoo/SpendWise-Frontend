@@ -1,0 +1,446 @@
+.reports-page {
+  min-height: 100vh;
+  padding: 35px;
+  background: #f8fafc;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.page-header h1 {
+  margin: 0 0 8px;
+  color: #1e1b4b;
+  font-size: 28px;
+}
+
+.page-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.back-button {
+  padding: 11px 18px;
+  background: #4f46e5;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.back-button:hover {
+  background: #4338ca;
+}
+
+/* Period Filter */
+
+.period-filter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.period-filter label {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.period-filter select {
+  min-width: 150px;
+  padding: 10px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  color: #334155;
+  outline: none;
+}
+
+/* Summary Cards */
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.summary-card {
+  position: relative;
+  padding: 23px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.summary-card p {
+  margin: 0 0 12px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.summary-card h2 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 25px;
+  overflow-wrap: anywhere;
+}
+
+.card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 17px;
+  border-radius: 9px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.income-card .card-icon {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.expense-card .card-icon {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.balance-card .card-icon {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+
+.transactions-card .card-icon {
+  background: #f3e8ff;
+  color: #9333ea;
+}
+
+/* Report Cards */
+
+.report-card {
+  padding: 25px;
+  margin-bottom: 25px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.section-header h2 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 18px;
+}
+
+.section-header span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* Expense Categories */
+
+.category-item {
+  margin-bottom: 22px;
+}
+
+.category-item:last-child {
+  margin-bottom: 0;
+}
+
+.category-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  color: #334155;
+  font-size: 14px;
+}
+
+.category-info strong {
+  color: #1e293b;
+}
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  background: #f1f5f9;
+  border-radius: 20px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #4f46e5;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.percentage {
+  margin-top: 6px;
+  color: #94a3b8;
+  font-size: 12px;
+  text-align: right;
+}
+
+.empty-message {
+  padding: 25px;
+  color: #94a3b8;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Monthly Chart */
+
+.chart-legend {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 25px;
+}
+
+.chart-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.chart-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.income-dot {
+  background: #16a34a;
+}
+
+.expense-dot {
+  background: #ef4444;
+}
+
+.monthly-chart {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  gap: 15px;
+  height: 240px;
+  padding: 20px 10px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.month-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.bars {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 7px;
+  width: 100%;
+  height: 200px;
+  margin-top: auto;
+}
+
+.bar {
+  width: 25px;
+  min-height: 0;
+  border-radius: 5px 5px 0 0;
+  transition: height 0.3s ease;
+}
+
+.income-bar {
+  background: #16a34a;
+}
+
+.expense-bar {
+  background: #ef4444;
+}
+
+.month-name {
+  margin-top: 12px;
+  padding-bottom: 10px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* Messages */
+
+.message,
+.error-message {
+  padding: 25px;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.message {
+  color: #64748b;
+}
+
+.error-message {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+  .summary-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .reports-page {
+    padding: 20px 12px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .period-filter {
+    justify-content: space-between;
+  }
+
+  .report-card {
+    padding: 18px;
+  }
+
+  .section-header h2 {
+    font-size: 16px;
+  }
+
+  .monthly-chart {
+    gap: 5px;
+  }
+
+  .bar {
+    width: 15px;
+  }
+}
+/* Custom Date Range */
+
+.period-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.period-select,
+.date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.period-select label,
+.date-field label {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.period-select select,
+.date-field input {
+  min-width: 160px;
+  padding: 10px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  color: #334155;
+  outline: none;
+}
+
+.custom-date-range {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.reset-date-button {
+  padding: 11px 15px;
+  border: none;
+  border-radius: 7px;
+  background: #e2e8f0;
+  color: #334155;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.reset-date-button:hover {
+  background: #cbd5e1;
+}
+
+@media (max-width: 600px) {
+  .period-filter,
+  .custom-date-range {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .period-select select,
+  .date-field input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+/* Export CSV Button */
+
+.export-button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #2563eb;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.export-button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.export-button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}

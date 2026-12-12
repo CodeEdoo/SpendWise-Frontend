@@ -1,0 +1,38 @@
+<div class="login-container">
+  <h1>SpendWise</h1>
+  <h2>Welcome Back</h2>
+  <p>Login to manage your expenses</p>
+
+  <form (ngSubmit)="login()">
+    <div>
+      <label>Email</label>
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="Enter your email"
+        required>
+    </div>
+
+    <div>
+      <label>Password</label>
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="Enter your password"
+        required>
+    </div>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <p *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </p>
+
+  <p>
+    Don't have an account?
+    <a routerLink="/register">Register</a>
+  </p>
+</div>

@@ -1,0 +1,207 @@
+<div class="reports-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Financial Reports</h1>
+      <p>Analyze your income, expenses and financial performance</p>
+    </div>
+
+    <a routerLink="/dashboard" class="back-button">
+      Back to Dashboard
+    </a>
+  </div>
+
+  <div *ngIf="isLoading" class="message">
+    Loading reports...
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage">
+
+    <!-- Period Filter -->
+    <div class="period-filter">
+
+      <div class="period-select">
+        <label for="period">Report Period</label>
+
+        <select id="period" [(ngModel)]="selectedPeriod">
+          <option value="ALL">All Time</option>
+          <option value="MONTH">This Month</option>
+          <option value="YEAR">This Year</option>
+          <option value="CUSTOM">Custom Range</option>
+        </select>
+      </div>
+
+      <div class="custom-date-range" *ngIf="selectedPeriod === 'CUSTOM'">
+
+        <div class="date-field">
+          <label for="startDate">From</label>
+          <input
+            id="startDate"
+            type="date"
+            [(ngModel)]="startDate">
+        </div>
+
+        <div class="date-field">
+          <label for="endDate">To</label>
+          <input
+            id="endDate"
+            type="date"
+            [(ngModel)]="endDate">
+        </div>
+
+        <button
+          type="button"
+          class="reset-date-button"
+          (click)="resetDateRange()">
+          Reset Dates
+        </button>
+
+      </div>
+
+      <button
+        type="button"
+        class="export-button"
+        (click)="exportToCSV()"
+        [disabled]="isInvalidDateRange || totalTransactions === 0">
+        ↓ Export CSV
+      </button>
+
+    </div>
+
+    <!-- Invalid Date Range Message -->
+    <div
+      *ngIf="isInvalidDateRange"
+      class="error-message">
+      The start date cannot be after the end date.
+    </div>
+
+    <!-- Reports Content -->
+    <div *ngIf="!isInvalidDateRange">
+
+      <!-- Summary Cards -->
+      <div class="summary-cards">
+
+        <div class="summary-card income-card">
+          <div class="card-icon">↗</div>
+          <p>Total Income</p>
+          <h2>{{ totalIncome | number:'1.2-2' }}</h2>
+        </div>
+
+        <div class="summary-card expense-card">
+          <div class="card-icon">↙</div>
+          <p>Total Expenses</p>
+          <h2>{{ totalExpenses | number:'1.2-2' }}</h2>
+        </div>
+
+        <div class="summary-card balance-card">
+          <div class="card-icon">=</div>
+          <p>Net Balance</p>
+          <h2>{{ netBalance | number:'1.2-2' }}</h2>
+        </div>
+
+        <div class="summary-card transactions-card">
+          <div class="card-icon">#</div>
+          <p>Total Transactions</p>
+          <h2>{{ totalTransactions }}</h2>
+        </div>
+
+      </div>
+
+      <!-- Expense Categories -->
+      <div class="report-card">
+
+        <div class="section-header">
+          <h2>Expenses by Category</h2>
+          <span>{{ expenseCategories.length }} Categories</span>
+        </div>
+
+        <div
+          *ngIf="expenseCategories.length === 0"
+          class="empty-message">
+          No expense data available for this period.
+        </div>
+
+        <div
+          class="category-list"
+          *ngIf="expenseCategories.length > 0">
+
+          <div
+            class="category-item"
+            *ngFor="let category of expenseCategories">
+
+            <div class="category-info">
+              <span>{{ category.name }}</span>
+              <strong>{{ category.amount | number:'1.2-2' }}</strong>
+            </div>
+
+            <div class="progress-track">
+              <div
+                class="progress-fill"
+                [style.width.%]="category.percentage">
+              </div>
+            </div>
+
+            <div class="percentage">
+              {{ category.percentage | number:'1.1-1' }}%
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Monthly Comparison -->
+      <div class="report-card">
+
+        <div class="section-header">
+          <h2>Monthly Income vs Expenses</h2>
+          <span>Monthly Comparison</span>
+        </div>
+
+        <div class="chart-legend">
+          <span><i class="income-dot"></i> Income</span>
+          <span><i class="expense-dot"></i> Expenses</span>
+        </div>
+
+        <div class="monthly-chart">
+
+          <div
+            class="month-column"
+            *ngFor="let month of monthlyComparison">
+
+            <div class="bars">
+
+              <div
+                class="bar income-bar"
+                [style.height.%]="(month.income / maxMonthlyAmount) * 100"
+                [title]="'Income: ' + month.income">
+              </div>
+
+              <div
+                class="bar expense-bar"
+                [style.height.%]="(month.expenses / maxMonthlyAmount) * 100"
+                [title]="'Expenses: ' + month.expenses">
+              </div>
+
+            </div>
+
+            <div class="month-label">
+              {{ month.month }}
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

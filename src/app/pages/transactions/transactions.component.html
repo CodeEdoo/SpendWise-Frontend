@@ -1,0 +1,277 @@
+<div class="transactions-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Transactions</h1>
+      <p>Manage and track all your transactions</p>
+    </div>
+
+    <a routerLink="/dashboard" class="back-button">
+      Back to Dashboard
+    </a>
+  </div>
+
+  <div *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage && !showEditModal" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div class="transactions-card">
+
+    <div class="card-header">
+      <h2>All Transactions</h2>
+      <span>{{ filteredTransactions.length }} Transactions</span>
+    </div>
+
+    <!-- Search and Filters -->
+    <div class="filters-container">
+
+      <div class="filter-group search-group">
+        <label>Search</label>
+        <input
+          type="text"
+          [(ngModel)]="searchTerm"
+          placeholder="Search by title or description">
+      </div>
+
+      <div class="filter-group">
+        <label>Type</label>
+        <select [(ngModel)]="filterType">
+          <option value="">All Types</option>
+          <option value="INCOME">Income</option>
+          <option value="EXPENSE">Expense</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Category</label>
+        <select [(ngModel)]="filterCategoryId">
+          <option value="">All Categories</option>
+          <option
+            *ngFor="let category of categories"
+            [value]="category.id">
+            {{ category.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>From Date</label>
+        <input
+          type="date"
+          [(ngModel)]="filterStartDate">
+      </div>
+
+      <div class="filter-group">
+        <label>To Date</label>
+        <input
+          type="date"
+          [(ngModel)]="filterEndDate">
+      </div>
+
+      <button
+        type="button"
+        class="reset-button"
+        (click)="resetFilters()">
+        Reset Filters
+      </button>
+
+    </div>
+
+    <div *ngIf="isLoading" class="message">
+      Loading transactions...
+    </div>
+
+    <div
+      *ngIf="!isLoading && !errorMessage && filteredTransactions.length === 0"
+      class="message">
+      No transactions found.
+    </div>
+
+    <div
+      class="table-container"
+      *ngIf="!isLoading && filteredTransactions.length > 0">
+
+      <table>
+        <thead>
+        <tr>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Type</th>
+          <th>Amount</th>
+          <th>Date</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr *ngFor="let transaction of filteredTransactions">
+
+          <td>{{ transaction.title }}</td>
+
+          <td>
+            {{ transaction.category?.name || 'N/A' }}
+          </td>
+
+          <td>
+              <span
+                class="type-badge"
+                [ngClass]="transaction.type?.toLowerCase()">
+                {{ transaction.type }}
+              </span>
+          </td>
+
+          <td class="amount">
+            {{ transaction.amount }}
+          </td>
+
+          <td>{{ transaction.transactionDate }}</td>
+
+          <td>
+            {{ transaction.description || '-' }}
+          </td>
+
+          <td class="actions-cell">
+            <button
+              type="button"
+              class="edit-button"
+              (click)="editTransaction(transaction)">
+              Edit
+            </button>
+
+            <button
+              type="button"
+              class="delete-button"
+              (click)="deleteTransaction(transaction.id)">
+              Delete
+            </button>
+          </td>
+
+        </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+
+  <!-- Edit Transaction Modal -->
+  <div
+    class="modal-overlay"
+    *ngIf="showEditModal"
+    (click)="closeEditModal()">
+
+    <div
+      class="modal-content"
+      (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <div>
+          <h2>Edit Transaction</h2>
+          <p>Update your transaction information</p>
+        </div>
+
+        <button
+          type="button"
+          class="close-button"
+          (click)="closeEditModal()">
+          &times;
+        </button>
+      </div>
+
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+
+      <form (ngSubmit)="updateTransaction()">
+
+        <div class="form-group">
+          <label>Transaction Title</label>
+          <input
+            type="text"
+            name="transactionTitle"
+            [(ngModel)]="transactionTitle"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Amount</label>
+          <input
+            type="number"
+            name="transactionAmount"
+            [(ngModel)]="transactionAmount"
+            min="0.01"
+            step="0.01"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Type</label>
+          <select
+            name="transactionType"
+            [(ngModel)]="transactionType"
+            required>
+            <option value="INCOME">Income</option>
+            <option value="EXPENSE">Expense</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <select
+            name="selectedCategoryId"
+            [(ngModel)]="selectedCategoryId"
+            required>
+            <option [ngValue]="null" disabled>Select Category</option>
+            <option
+              *ngFor="let category of categories"
+              [ngValue]="category.id">
+              {{ category.name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Date</label>
+          <input
+            type="date"
+            name="transactionDate"
+            [(ngModel)]="transactionDate"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea
+            name="transactionDescription"
+            [(ngModel)]="transactionDescription"
+            rows="3">
+          </textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="closeEditModal()">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="save-button">
+            Save Changes
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
